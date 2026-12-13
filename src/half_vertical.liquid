@@ -1,0 +1,21 @@
+{% if mode %}
+  <div class="layout layout--col layout--left layout--top gap--medium">
+    <div class="flex flex--col flex--left gap--small stretch-x">
+      {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--large" %}
+    </div>
+    {% if mode == "now_next" %}
+      {% render "up_next", mode: mode, now: now, next: next %}
+      {% render "finals_list", finals: finals, limit: 1 %}
+    {% else %}
+      {% render "finals_list", finals: finals, limit: 3 %}
+    {% endif %}
+  </div>
+{% else %}
+  <div class="layout layout--col layout--center">
+    <span class="value value--small">No data yet</span>
+  </div>
+{% endif %}
+<div class="title_bar">
+  <span class="title">WIT Calendar{% if demo %} · Demo{% endif %}</span>
+  <span class="instance">{% if term.week_label %}{{ term.week_label }} · {% endif %}{{ updated_label }}</span>
+</div>

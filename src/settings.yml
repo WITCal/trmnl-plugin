@@ -1,0 +1,26 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+polling_verb: get
+polling_url: https://calendar.witcc.dev/display/today
+polling_headers: 'authorization=Bearer {{ token }}'
+name: WIT Calendar
+refresh_interval: 15
+custom_fields:
+- keyname: author_bio
+  name: About this plugin
+  field_type: author_bio
+  description: |-
+    WIT Calendar shows the class day of a Wentworth Institute of Technology student. The data comes from WIT Calendar (calendar.witcc.dev), a free schedule tool that the WIT Coding Club runs.<br><br>
+    During the day, the screen shows the class you are in now, with its room and the time it ends, and the next class with the time until it starts. After your last class, it shows your first class tomorrow. On weekends, holidays, study days and during finals, it says that you have no classes and gives the reason. The larger layouts also show your next final exams, and the title bar shows the week of the term.<br><br>
+    To use your own schedule, sign in to calendar.witcc.dev with your WIT account, open Settings, then Display tokens, and make a token. Paste it in the Display token field below. The token can read your classes, final exams and term dates only. It cannot change anything, and you can revoke it at any time. With no token, the plugin shows demo data.<br><br>
+    All times are Eastern Time. The plugin supports the full, half horizontal, half vertical and quadrant layouts.
+  github_url: https://github.com/WITCal/trmnl-plugin
+  learn_more_url: https://calendar.witcc.dev
+- keyname: token
+  name: Display token
+  field_type: password
+  optional: true
+  description: Make a display token at <a href="https://calendar.witcc.dev/dashboard/display_tokens">calendar.witcc.dev/dashboard/display_tokens</a> and paste it here. Leave it empty to see demo data.
+  help_text: The token reads your class schedule only. Revoke it on the same page at any time.

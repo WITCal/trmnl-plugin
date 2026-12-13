@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "demo": true,
+  "mode": "tomorrow",
+  "updated_label": "7:40 PM",
+  "date_label": "Monday, Dec 7",
+  "no_class_reason": null,
+  "now": null,
+  "next": null,
+  "today": [
+    {
+      "course": "COMP 2350",
+      "title": "Data Structures",
+      "type": "Lecture",
+      "start": "8:00 AM",
+      "end": "9:15 AM",
+      "location": "WENTW 212",
+      "instructor": "A. Rivera",
+      "status": "done"
+    },
+    {
+      "course": "MATH 2860",
+      "title": "Linear Algebra",
+      "type": "Lecture",
+      "start": "11:00 AM",
+      "end": "12:15 PM",
+      "location": "BEATT 104",
+      "instructor": "J. Chen",
+      "status": "done"
+    }
+  ],
+  "tomorrow": {
+    "date_label": "Tuesday, Dec 8",
+    "count": 1,
+    "first": {
+      "course": "COMP 2650",
+      "title": "Computer Networks",
+      "type": "Laboratory",
+      "start": "9:00 AM",
+      "end": "10:50 AM",
+      "location": "DOBBS 301",
+      "instructor": "S. Patel"
+    },
+    "no_class_reason": null
+  },
+  "finals": [
+    {
+      "course": "COMP 2350",
+      "title": "Data Structures",
+      "date_label": "Thu, Dec 17",
+      "time": "8:00 AM - 10:00 AM",
+      "location": "WENTW 212",
+      "days_until": 10
+    },
+    {
+      "course": "MATH 2860",
+      "title": "Linear Algebra",
+      "date_label": "Sat, Dec 19",
+      "time": "10:30 AM - 12:30 PM",
+      "location": "BEATT 104",
+      "days_until": 12
+    }
+  ],
+  "term": {
+    "name": "Demo Term",
+    "week_label": "Week 11 of 15",
+    "ends_label": "Jan 6"
+  }
+}

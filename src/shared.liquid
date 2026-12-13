@@ -1,0 +1,100 @@
+{% comment %}
+  WIT Calendar for TRMNL. The server at /display/today sends every time as a
+  label in America/New_York and sets "mode", so this markup does no date math.
+  mode: now_next | tomorrow | no_class. With no token, the server sends demo data.
+{% endcomment %}
+
+{% template hero %}
+  {% if mode == "now_next" %}
+    {% if now %}
+      <span class="label label--small 2bit:text--gray-45">NOW · ENDS {{ now.end }}</span>
+      <span class="value {{ size }}" data-clamp="2">{{ now.title }}</span>
+      <span class="description">{{ now.course }} · {{ now.location | default: "TBD" }}{% if now.instructor %} · {{ now.instructor }}{% endif %}</span>
+    {% elsif next %}
+      <span class="label label--small 2bit:text--gray-45">NEXT · {{ next.starts_in_label | upcase }}</span>
+      <span class="value {{ size }}" data-clamp="2">{{ next.title }}</span>
+      <span class="description">{{ next.start }} · {{ next.course }} · {{ next.location | default: "TBD" }}</span>
+    {% endif %}
+  {% elsif mode == "tomorrow" %}
+    {% if tomorrow.first %}
+      <span class="label label--small 2bit:text--gray-45">TOMORROW · {{ tomorrow.date_label | upcase }}</span>
+      <span class="value {{ size }} value--tnums">{{ tomorrow.first.start }}</span>
+      <span class="description">{{ tomorrow.first.title }} · {{ tomorrow.first.location | default: "TBD" }}</span>
+      {% if tomorrow.count %}
+        <span class="description 2bit:text--gray-45">{{ tomorrow.count }} {% if tomorrow.count == 1 %}class{% else %}classes{% endif %} tomorrow</span>
+      {% endif %}
+    {% else %}
+      <span class="label label--small 2bit:text--gray-45">TOMORROW · {{ tomorrow.date_label | upcase }}</span>
+      <span class="value {{ size }}">No classes</span>
+      <span class="description">{{ tomorrow.no_class_reason | default: "Done for today" }}</span>
+    {% endif %}
+  {% else %}
+    <span class="label label--small 2bit:text--gray-45">{{ date_label | upcase }}</span>
+    <span class="value {{ size }}">No classes</span>
+    <span class="description">{{ no_class_reason | default: "Enjoy the day" }}</span>
+    {% if tomorrow.first %}
+      <span class="description 2bit:text--gray-45">Tomorrow {{ tomorrow.first.start }} · {{ tomorrow.first.course }}</span>
+    {% endif %}
+  {% endif %}
+{% endtemplate %}
+
+{% template up_next %}
+  {% if mode == "now_next" and now and next %}
+    <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+        <span class="label label--small 2bit:text--gray-45">NEXT · {{ next.starts_in_label | upcase }}</span>
+        <span class="title title--small">{{ next.title }}</span>
+        <span class="description">{{ next.start }} · {{ next.location | default: "TBD" }}</span>
+      </div>
+    </div>
+  {% endif %}
+{% endtemplate %}
+
+{% template today_list %}
+  <div class="flex flex--col flex--left gap--small stretch-x">
+  <span class="label label--underline">Today</span>
+  {% comment %} With more classes than fit, skip the finished ones first. {% endcomment %}
+  {% assign extra = today.size | minus: limit %}
+  {% assign skipped = 0 %}
+  {% assign shown = 0 %}
+  {% for c in today %}
+    {% if c.status == "done" and skipped < extra %}
+      {% assign skipped = skipped | plus: 1 %}
+      {% continue %}
+    {% endif %}
+    {% if shown >= limit %}{% break %}{% endif %}
+    {% assign shown = shown | plus: 1 %}
+    <div class="item">
+      <div class="meta"></div>
+      <div class="content">
+        {% if c.status == "done" %}
+          <span class="title title--small 2bit:text--gray-50">{{ c.start }} {{ c.course }}</span>
+        {% elsif c.status == "now" %}
+          <span class="title title--small">▶ {{ c.start }} {{ c.course }}</span>
+        {% else %}
+          <span class="title title--small">{{ c.start }} {{ c.course }}</span>
+        {% endif %}
+        <span class="description">{{ c.location | default: "TBD" }}</span>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+{% endtemplate %}
+
+{% template finals_list %}
+  {% if finals.size > 0 %}
+  <div class="flex flex--col flex--left gap--small stretch-x">
+    <span class="label label--underline">Finals</span>
+    {% for f in finals limit: limit %}
+      <div class="item">
+        <div class="meta"></div>
+        <div class="content">
+          <span class="title title--small">{{ f.date_label }} · {{ f.course }}</span>
+          <span class="description">{{ f.time }}{% if f.location %} · {{ f.location }}{% endif %} · {% if f.days_until == 0 %}Today{% else %}{{ f.days_until }}d{% endif %}</span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endtemplate %}

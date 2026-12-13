@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "demo": true,
+  "mode": "no_class",
+  "updated_label": "9:00 AM",
+  "date_label": "Thursday, Nov 26",
+  "no_class_reason": "Thanksgiving Break",
+  "now": null,
+  "next": null,
+  "today": [],
+  "tomorrow": {
+    "date_label": "Friday, Nov 27",
+    "count": 0,
+    "first": null,
+    "no_class_reason": "Thanksgiving Break"
+  },
+  "finals": [
+    {
+      "course": "COMP 2350",
+      "title": "Data Structures",
+      "date_label": "Mon, Dec 14",
+      "time": "8:00 AM - 10:00 AM",
+      "location": "WENTW 212",
+      "days_until": 18
+    },
+    {
+      "course": "MATH 2860",
+      "title": "Linear Algebra",
+      "date_label": "Wed, Dec 16",
+      "time": "10:30 AM - 12:30 PM",
+      "location": "BEATT 104",
+      "days_until": 20
+    }
+  ],
+  "term": {
+    "name": "Demo Term",
+    "week_label": "Week 12 of 15",
+    "ends_label": "Dec 19"
+  }
+}
