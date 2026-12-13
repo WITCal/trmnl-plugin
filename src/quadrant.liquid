@@ -1,7 +1,7 @@
 {% if mode %}
   <div class="layout layout--col layout--left layout--center-y">
     <div class="flex flex--col flex--left gap--small stretch-x">
-    {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--base", psize: "portrait:value--small" %}
+    {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--base", psize: "portrait:value--small", lsize: "lg:value--large lg:portrait:value--base", lg_label: "lg:label--base", lg_desc: "lg:description--xlarge", lg_title: "lg:title--base text--bold" %}
     </div>
   </div>
 {% else %}

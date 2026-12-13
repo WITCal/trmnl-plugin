@@ -18,7 +18,8 @@ The full and half vertical layouts also show the next final exams. The title bar
 
 On a color screen, such as a black, white, red and yellow (B/W/R/Y) panel, the plugin adds color:
 
-- The "NOW" label has a yellow background.
+- The top label of each screen (such as "NOW · ENDS 11:15 AM" or "TOMORROW · TUESDAY, DEC 8") has a yellow background.
+- The "Today" and "Finals" headings are red.
 - The current class in the Today list is red.
 - The day count of a final exam that is 0 to 3 days away is red.
 

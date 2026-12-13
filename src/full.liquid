@@ -2,16 +2,16 @@
   <div class="layout layout--row portrait:layout--col layout--top layout--stretch gap--large">
     <div class="flex flex--col flex--left flex--between stretch-y w--[58cqw] portrait:w--full portrait:flex--start portrait:gap--medium">
       <div class="flex flex--col flex--left gap--small">
-        {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--xlarge", psize: "portrait:value--large" %}
+        {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--xlarge", psize: "portrait:value--large", lsize: "lg:value--xxlarge lg:portrait:value--xlarge", lg_label: "lg:label--large", lg_desc: "lg:description--xlarge", lg_title: "lg:title--large text--bold" %}
       </div>
-      {% render "up_next", mode: mode, now: now, next: next %}
+      {% render "up_next", mode: mode, now: now, next: next, lg_label: "lg:label--large", lg_desc: "lg:description--xlarge", lg_title: "lg:title--large text--bold" %}
     </div>
     <div class="flex flex--col flex--left flex--top gap--small stretch-x stretch-y">
       {% if mode == "now_next" %}
-        {% render "today_list", today: today, limit: 4 %}
-        {% render "finals_list", finals: finals, limit: 1 %}
+        {% render "today_list", today: today, limit: 4, lg_label: "lg:label--large", lg_desc: "lg:description--xlarge", lg_title: "lg:title--large text--bold" %}
+        {% render "finals_list", finals: finals, limit: 1, lg_label: "lg:label--large", lg_desc: "lg:description--xlarge", lg_title: "lg:title--large text--bold" %}
       {% else %}
-        {% render "finals_list", finals: finals, limit: 4 %}
+        {% render "finals_list", finals: finals, limit: 4, lg_label: "lg:label--large", lg_desc: "lg:description--xlarge", lg_title: "lg:title--large text--bold" %}
       {% endif %}
     </div>
   </div>
