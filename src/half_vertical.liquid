@@ -8,7 +8,8 @@
         {% render "today_list", today: today, limit: 4, lg_label: "lg:label--base", lg_desc: "lg:description--xlarge", lg_title: "lg:title--base text--bold" %}
       </div>
       {% render "up_next", mode: mode, now: now, next: next, lg_label: "lg:label--base", lg_desc: "lg:description--xlarge", lg_title: "lg:title--base text--bold" %}
-      {% render "finals_list", finals: finals, limit: 1, lg_label: "lg:label--base", lg_desc: "lg:description--xlarge", lg_title: "lg:title--base text--bold" %}
+      {% assign flimit = 4 | minus: today.size | at_least: 1 | at_most: 3 %}
+      {% render "finals_list", finals: finals, limit: flimit, lg_label: "lg:label--base", lg_desc: "lg:description--xlarge", lg_title: "lg:title--base text--bold" %}
     {% else %}
       {% render "finals_list", finals: finals, limit: 3, lg_label: "lg:label--base", lg_desc: "lg:description--xlarge", lg_title: "lg:title--base text--bold" %}
     {% endif %}

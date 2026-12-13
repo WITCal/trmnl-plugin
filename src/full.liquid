@@ -9,7 +9,8 @@
     <div class="flex flex--col flex--left flex--top gap--small stretch-x stretch-y">
       {% if mode == "now_next" %}
         {% render "today_list", today: today, limit: 4, lg_label: "lg:label--large", lg_desc: "lg:description--xlarge", lg_title: "lg:title--large text--bold" %}
-        {% render "finals_list", finals: finals, limit: 1, lg_label: "lg:label--large", lg_desc: "lg:description--xlarge", lg_title: "lg:title--large text--bold" %}
+        {% assign flimit = 5 | minus: today.size | at_least: 1 | at_most: 4 %}
+        {% render "finals_list", finals: finals, limit: flimit, lg_label: "lg:label--large", lg_desc: "lg:description--xlarge", lg_title: "lg:title--large text--bold" %}
       {% else %}
         {% render "finals_list", finals: finals, limit: 4, lg_label: "lg:label--large", lg_desc: "lg:description--xlarge", lg_title: "lg:title--large text--bold" %}
       {% endif %}
