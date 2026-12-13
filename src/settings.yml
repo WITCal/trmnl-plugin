@@ -11,11 +11,13 @@ custom_fields:
 - keyname: author_bio
   name: About this plugin
   field_type: author_bio
+  category: calendar,education
   description: |-
-    WIT Calendar shows the class day of a Wentworth Institute of Technology student. The data comes from WIT Calendar (calendar.witcc.dev), a free schedule tool that the WIT Coding Club runs.<br><br>
+    WIT Calendar shows the class day of a Wentworth Institute of Technology student. The data comes from <a href="https://calendar.witcc.dev">WIT Calendar</a>, a free schedule tool that the WIT Coding Club runs.<br><br>
     During the day, the screen shows the class you are in now, with its room and the time it ends, and the next class with the time until it starts. After your last class, it shows your first class tomorrow. On weekends, holidays, study days and during finals, it says that you have no classes and gives the reason. The larger layouts also show your next final exams, and the title bar shows the week of the term.<br><br>
-    To use your own schedule, sign in to calendar.witcc.dev with your WIT account, open Settings, then Display tokens, and make a token. Paste it in the Display token field below. The token can read your classes, final exams and term dates only. It cannot change anything, and you can revoke it at any time. With no token, the plugin shows demo data.<br><br>
-    All times are Eastern Time. The plugin supports the full, half horizontal, half vertical and quadrant layouts.
+    To use your own schedule, sign in to <a href="https://calendar.witcc.dev">calendar.witcc.dev</a> with your WIT account, open Settings, then <a href="https://calendar.witcc.dev/dashboard/display_tokens">Display tokens</a>, and make a token. Paste it in the Display token field below. The token can read your classes, final exams and term dates only. It cannot change anything, and you can revoke it at any time. With no token, the plugin shows demo data.<br><br>
+    All times are Eastern Time. The plugin supports the full, half horizontal, half vertical and quadrant layouts.<br><br>
+    Questions or problems: open an issue at <a href="https://github.com/WITCal/trmnl-plugin/issues">github.com/WITCal/trmnl-plugin</a>.
   github_url: https://github.com/WITCal/trmnl-plugin
   learn_more_url: https://calendar.witcc.dev
 - keyname: token

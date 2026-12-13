@@ -1,8 +1,8 @@
 {% if mode %}
-  <div class="layout layout--row layout--top layout--stretch gap--large">
-    <div class="flex flex--col flex--left flex--between stretch-y w--[58cqw]">
+  <div class="layout layout--row portrait:layout--col layout--top layout--stretch gap--large">
+    <div class="flex flex--col flex--left flex--between stretch-y w--[58cqw] portrait:w--full portrait:flex--start portrait:gap--medium">
       <div class="flex flex--col flex--left gap--small">
-        {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--xlarge" %}
+        {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--xlarge", psize: "portrait:value--large" %}
       </div>
       {% render "up_next", mode: mode, now: now, next: next %}
     </div>

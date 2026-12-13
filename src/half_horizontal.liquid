@@ -1,7 +1,7 @@
 {% if mode %}
   <div class="layout layout--row layout--top layout--stretch gap--large">
     <div class="flex flex--col flex--left flex--top gap--small stretch-y w--[60cqw]">
-      {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--large" %}
+      {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--large", psize: "" %}
     </div>
     <div class="flex flex--col flex--left flex--top gap--small stretch-x stretch-y">
       {% if mode == "now_next" and now and next %}

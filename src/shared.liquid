@@ -8,29 +8,29 @@
   {% if mode == "now_next" %}
     {% if now %}
       <span class="label label--small 2bit:text--gray-45">NOW · ENDS {{ now.end }}</span>
-      <span class="value {{ size }}" data-clamp="2">{{ now.title }}</span>
+      <span class="value {{ size }} {{ psize }}" data-clamp="2">{{ now.title }}</span>
       <span class="description">{{ now.course }} · {{ now.location | default: "TBD" }}{% if now.instructor %} · {{ now.instructor }}{% endif %}</span>
     {% elsif next %}
       <span class="label label--small 2bit:text--gray-45">NEXT · {{ next.starts_in_label | upcase }}</span>
-      <span class="value {{ size }}" data-clamp="2">{{ next.title }}</span>
+      <span class="value {{ size }} {{ psize }}" data-clamp="2">{{ next.title }}</span>
       <span class="description">{{ next.start }} · {{ next.course }} · {{ next.location | default: "TBD" }}</span>
     {% endif %}
   {% elsif mode == "tomorrow" %}
     {% if tomorrow.first %}
       <span class="label label--small 2bit:text--gray-45">TOMORROW · {{ tomorrow.date_label | upcase }}</span>
-      <span class="value {{ size }} value--tnums">{{ tomorrow.first.start }}</span>
+      <span class="value {{ size }} {{ psize }} value--tnums">{{ tomorrow.first.start }}</span>
       <span class="description">{{ tomorrow.first.title }} · {{ tomorrow.first.location | default: "TBD" }}</span>
       {% if tomorrow.count %}
         <span class="description 2bit:text--gray-45">{{ tomorrow.count }} {% if tomorrow.count == 1 %}class{% else %}classes{% endif %} tomorrow</span>
       {% endif %}
     {% else %}
       <span class="label label--small 2bit:text--gray-45">TOMORROW · {{ tomorrow.date_label | upcase }}</span>
-      <span class="value {{ size }}">No classes</span>
+      <span class="value {{ size }} {{ psize }}">No classes</span>
       <span class="description">{{ tomorrow.no_class_reason | default: "Done for today" }}</span>
     {% endif %}
   {% else %}
     <span class="label label--small 2bit:text--gray-45">{{ date_label | upcase }}</span>
-    <span class="value {{ size }}">No classes</span>
+    <span class="value {{ size }} {{ psize }}">No classes</span>
     <span class="description">{{ no_class_reason | default: "Enjoy the day" }}</span>
     {% if tomorrow.first %}
       <span class="description 2bit:text--gray-45">Tomorrow {{ tomorrow.first.start }} · {{ tomorrow.first.course }}</span>

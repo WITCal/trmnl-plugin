@@ -1,5 +1,5 @@
 # Usage: ruby scripts/render.rb (tested with the liquid gem 5.14).
-# It writes one HTML file for each mode and size to tmp/.
+# It writes one HTML file for each mode, size and orientation to tmp/.
 # Renders the plugin markup locally for a visual check. It is an approximation
 # of the TRMNL renderer: it supports {% template %} and {% render %} from the
 # Shared tab, and wraps each size the way a TRMNL screen and mashup do.
@@ -35,6 +35,7 @@ LAYOUTS = {
 %w[now_next tomorrow no_class].each do |mode|
   data = JSON.parse(File.read(File.join(fixtures, "#{mode}.json")))
   LAYOUTS.each do |size, (mashup, count)|
+  { "" => "", "-portrait" => " screen--portrait" }.each do |suffix, screen_class|
     body = Liquid::Template.parse(shared + File.read(File.join(src, "#{size}.liquid")), environment: env).render(data)
     views = Array.new(count) { %(<div class="view view--#{size}">#{body}</div>) }.join
     inner = mashup ? %(<div class="mashup #{mashup}">#{views}</div>) : views
@@ -43,9 +44,10 @@ LAYOUTS = {
       <link rel="stylesheet" href="https://trmnl.com/css/latest/plugins.css">
       <script src="https://trmnl.com/js/latest/plugins.js"></script>
       <style>body{margin:0}</style></head>
-      <body class="environment trmnl"><div class="screen screen--og screen--2bit">#{inner}</div></body></html>
+      <body class="environment trmnl"><div class="screen screen--og screen--2bit#{screen_class}">#{inner}</div></body></html>
     HTML
-    File.write(File.join(out, "#{mode}-#{size}.html"), html)
+    File.write(File.join(out, "#{mode}-#{size}#{suffix}.html"), html)
+  end
   end
 end
 puts "ok"
