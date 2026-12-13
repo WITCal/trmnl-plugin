@@ -4,7 +4,7 @@
       {% render "hero", mode: mode, now: now, next: next, tomorrow: tomorrow, date_label: date_label, no_class_reason: no_class_reason, size: "value--large", psize: "portrait:value--base", lsize: "lg:value--xlarge lg:portrait:value--large", lg_label: "lg:label--base", lg_desc: "lg:description--xlarge", lg_title: "lg:title--base text--bold" %}
     </div>
     {% if mode == "now_next" %}
-      <div class="hidden lg:portrait:flex flex--col stretch-x">
+      <div class="hidden lg:flex flex--col stretch-x">
         {% render "today_list", today: today, limit: 4, lg_label: "lg:label--base", lg_desc: "lg:description--xlarge", lg_title: "lg:title--base text--bold" %}
       </div>
       {% render "up_next", mode: mode, now: now, next: next, lg_label: "lg:label--base", lg_desc: "lg:description--xlarge", lg_title: "lg:title--base text--bold" %}

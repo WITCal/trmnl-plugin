@@ -14,29 +14,29 @@
 {% template hero %}
   {% if mode == "now_next" %}
     {% if now %}
-      <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white 2bit:text--gray-45">NOW · ENDS {{ now.end }}</span>
+      <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white">NOW · ENDS {{ now.end }}</span>
       <span class="value {{ size }} {{ lsize }} {{ psize }}" data-clamp="2">{{ now.title }}</span>
       <span class="description {{ lg_desc }}">{{ now.course }} · {{ now.location | default: "TBD" }}{% if now.instructor %} · {{ now.instructor }}{% endif %}</span>
     {% elsif next %}
-      <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white 2bit:text--gray-45">NEXT · {{ next.starts_in_label | upcase }}</span>
+      <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white">NEXT · {{ next.starts_in_label | upcase }}</span>
       <span class="value {{ size }} {{ lsize }} {{ psize }}" data-clamp="2">{{ next.title }}</span>
       <span class="description {{ lg_desc }}">{{ next.start }} · {{ next.course }} · {{ next.location | default: "TBD" }}</span>
     {% endif %}
   {% elsif mode == "tomorrow" %}
     {% if tomorrow.first %}
-      <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white 2bit:text--gray-45">TOMORROW · {{ tomorrow.date_label | upcase }}</span>
+      <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white">TOMORROW · {{ tomorrow.date_label | upcase }}</span>
       <span class="value {{ size }} {{ lsize }} {{ psize }} value--tnums">{{ tomorrow.first.start }}</span>
       <span class="description {{ lg_desc }}">{{ tomorrow.first.title }} · {{ tomorrow.first.location | default: "TBD" }}</span>
       {% if tomorrow.count %}
         <span class="description {{ lg_desc }} 2bit:text--gray-45">{{ tomorrow.count }} {% if tomorrow.count == 1 %}class{% else %}classes{% endif %} tomorrow</span>
       {% endif %}
     {% else %}
-      <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white 2bit:text--gray-45">TOMORROW · {{ tomorrow.date_label | upcase }}</span>
+      <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white">TOMORROW · {{ tomorrow.date_label | upcase }}</span>
       <span class="value {{ size }} {{ lsize }} {{ psize }}">No classes</span>
       <span class="description {{ lg_desc }}">{{ tomorrow.no_class_reason | default: "Done for today" }}</span>
     {% endif %}
   {% else %}
-    <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white 2bit:text--gray-45">{{ date_label | upcase }}</span>
+    <span class="label label--small {{ lg_label }} bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white">{{ date_label | upcase }}</span>
     <span class="value {{ size }} {{ lsize }} {{ psize }}">No classes</span>
     <span class="description {{ lg_desc }}">{{ no_class_reason | default: "Enjoy the day" }}</span>
     {% if tomorrow.first %}
