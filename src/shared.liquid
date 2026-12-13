@@ -2,12 +2,16 @@
   WIT Calendar for TRMNL. The server at /display/today sends every time as a
   label in America/New_York and sets "mode", so this markup does no date math.
   mode: now_next | tomorrow | no_class. With no token, the server sends demo data.
+  Color: on color screens (such as B/W/R/Y), the NOW label is yellow and the
+  current class and the day count of finals 0 to 3 days away are red. The 1bit:, 2bit: and 4bit:
+  classes set black and white again on grayscale screens, where a color would
+  print as a dither.
 {% endcomment %}
 
 {% template hero %}
   {% if mode == "now_next" %}
     {% if now %}
-      <span class="label label--small 2bit:text--gray-45">NOW · ENDS {{ now.end }}</span>
+      <span class="label label--small bg--yellow 1bit:bg--white 2bit:bg--white 4bit:bg--white 2bit:text--gray-45">NOW · ENDS {{ now.end }}</span>
       <span class="value {{ size }} {{ psize }}" data-clamp="2">{{ now.title }}</span>
       <span class="description">{{ now.course }} · {{ now.location | default: "TBD" }}{% if now.instructor %} · {{ now.instructor }}{% endif %}</span>
     {% elsif next %}
@@ -71,7 +75,7 @@
         {% if c.status == "done" %}
           <span class="title title--small 2bit:text--gray-50">{{ c.start }} {{ c.course }}</span>
         {% elsif c.status == "now" %}
-          <span class="title title--small">▶ {{ c.start }} {{ c.course }}</span>
+          <span class="title title--small text--red 1bit:text--black 2bit:text--black 4bit:text--black">▶ {{ c.start }} {{ c.course }}</span>
         {% else %}
           <span class="title title--small">{{ c.start }} {{ c.course }}</span>
         {% endif %}
@@ -91,7 +95,7 @@
         <div class="meta"></div>
         <div class="content">
           <span class="title title--small">{{ f.date_label }} · {{ f.course }}</span>
-          <span class="description">{{ f.time }}{% if f.location %} · {{ f.location }}{% endif %} · {% if f.days_until == 0 %}Today{% else %}{{ f.days_until }}d{% endif %}</span>
+          <span class="description">{{ f.time }}{% if f.location %} · {{ f.location }}{% endif %} · <span class="{% if f.days_until >= 0 and f.days_until <= 3 %}text--red 1bit:text--black 2bit:text--black 4bit:text--black{% endif %}">{% if f.days_until == 0 %}Today{% else %}{{ f.days_until }}d{% endif %}</span></span>
         </div>
       </div>
     {% endfor %}

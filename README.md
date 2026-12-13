@@ -14,7 +14,17 @@ The server sets a `mode`, and the screen follows it:
 | `tomorrow` | After the last class | The first class tomorrow |
 | `no_class` | Weekends, holidays, study days and finals | "No classes" and the reason |
 
-The full and half vertical layouts also show the next final exams. The title bar shows the week of the term. The plugin has the full, half horizontal, half vertical and quadrant layouts.
+The full and half vertical layouts also show the next final exams. The title bar shows the week of the term. The plugin has the full, half horizontal, half vertical and quadrant layouts, in landscape and portrait.
+
+On a color screen, such as a black, white, red and yellow (B/W/R/Y) panel, the plugin adds color:
+
+- The "NOW" label has a yellow background.
+- The current class in the Today list is red.
+- The day count of a final exam that is 0 to 3 days away is red.
+
+On a grayscale screen (1-bit, 2-bit or 4-bit), these items stay black and white. A screen with red but no yellow ink prints the yellow as its nearest ink. A screen with yellow but no red ink can print the red text as yellow, which is hard to read on white.
+
+![The full layout on a B/W/R/Y screen](screenshots/now_next-full-bwry.png)
 
 ## Set it up
 
@@ -44,12 +54,12 @@ flowchart LR
 | `src/full.liquid`, `src/half_horizontal.liquid`, `src/half_vertical.liquid`, `src/quadrant.liquid` | One file for each layout |
 | `fixtures/` | Sample answers from the feed, one for each mode |
 | `scripts/render.rb` | Renders each layout with each fixture to `tmp/` for a check in a browser |
-| `screenshots/` | Renders of each mode and layout at 800 by 480 |
+| `screenshots/` | Renders of each mode and layout at 800 by 480: 2-bit landscape, 2-bit portrait (`-portrait`) and B/W/R/Y color (`-bwry`) |
 
 ## Change the markup
 
 1. Edit the files in `src/`.
-2. Install the Liquid gem with `gem install liquid`. Then run `ruby scripts/render.rb` and open the files in `tmp/` in a browser at 800 by 480.
+2. Install the Liquid gem with `gem install liquid`. Then run `ruby scripts/render.rb` and open the files in `tmp/` in a browser at 800 by 480, or at 480 by 800 for the `-portrait` files. The `-1bit`, `-4bit` and `-bwry` files use the 1-bit, 4-bit and B/W/R/Y screens.
 3. Copy the changed files to the plugin on TRMNL, or import `src/` as a ZIP file.
 
 The render script is an approximation of the TRMNL renderer. Check the result in the TRMNL preview before you publish.
